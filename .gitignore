@@ -1,0 +1,7 @@
+/docker/.env.local
+
+/.idea/
+/volumes/
+
+/app/vendor/
+/app/var/

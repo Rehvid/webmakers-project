@@ -1,0 +1,36 @@
+name: ${PROJECT_NAME}
+
+services:
+  database:
+    container_name: ${DB_CONTAINER_NAME}
+    image: mariadb:12.0
+    volumes:
+      - database_data:/var/lib/mariadb/data
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    networks:
+      - webmakers_network
+    ports:
+      - 3306:3306
+
+  php:
+    container_name: ${PHP_CONTAINER_NAME}
+    build:
+      context: infrastructure/php
+      dockerfile: Dockerfile
+    depends_on:
+      - database
+    volumes:
+      - ../app:/var/www/src
+    networks:
+      - webmakers_network
+
+volumes:
+  database_data:
+
+networks:
+  webmakers_network:
+    driver: bridge

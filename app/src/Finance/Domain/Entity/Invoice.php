@@ -60,6 +60,7 @@ class Invoice implements IdentifiableInterface
     public function markAsDeleted(): void
     {
         $this->deletedAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getId(): int

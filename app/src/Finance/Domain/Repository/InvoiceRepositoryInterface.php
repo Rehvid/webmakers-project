@@ -12,4 +12,6 @@ use App\Shared\Domain\Repository\WriteRepositoryInterface;
  */
 interface InvoiceRepositoryInterface extends WriteRepositoryInterface
 {
+    /** @return Invoice[] */
+    public function findUnpaidOverdue(): array;
 }

@@ -12,4 +12,6 @@ use App\Shared\Domain\Repository\WriteRepositoryInterface;
  */
 interface BudgetRepositoryInterface extends WriteRepositoryInterface
 {
+    /** @return Budget[] */
+    public function findNegativeBalances(): array;
 }

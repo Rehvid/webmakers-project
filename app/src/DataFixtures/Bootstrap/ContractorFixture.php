@@ -35,6 +35,8 @@ class ContractorFixture extends Fixture implements FixtureGroupInterface
         foreach (self::CONTRACTORS as $contractorData) {
             $contractor = new Contractor($contractorData['name']);
             $manager->persist($contractor);
+
+            $this->addReference('contractor_'.str_replace(' ', '_', $contractorData['name']), $contractor);
         }
 
         $manager->flush();

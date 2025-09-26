@@ -6,7 +6,6 @@ namespace App\Finance\Domain\Entity;
 
 use App\Finance\Domain\ValueObject\Money;
 use App\Finance\Infrastructure\Repository\Doctrine\BudgetRepository;
-use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BudgetRepository::class)]
@@ -25,27 +24,27 @@ class Budget
     private string $balance;
 
     #[ORM\Column(type: 'datetime_immutable')]
-    private DateTimeImmutable $createdAt;
+    private \DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: 'datetime_immutable')]
-    private DateTimeImmutable $updatedAt;
+    private \DateTimeImmutable $updatedAt;
 
     #[ORM\Column(type: 'datetime_immutable', nullable: true)]
-    private ?DateTimeImmutable $deletedAt = null;
+    private ?\DateTimeImmutable $deletedAt = null;
 
     public function __construct(string $name, Money $balance)
     {
         $this->name = $name;
         $this->balance = $balance->getAmount();
 
-        $now = new DateTimeImmutable();
+        $now = new \DateTimeImmutable();
         $this->createdAt = $now;
         $this->updatedAt = $now;
     }
 
     public function markAsDeleted(): void
     {
-        $this->deletedAt = new DateTimeImmutable();
+        $this->deletedAt = new \DateTimeImmutable();
     }
 
     public function getId(): int
@@ -63,29 +62,30 @@ class Budget
         return new Money($this->balance);
     }
 
-    public function getCreatedAt(): DateTimeImmutable
+    public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    public function getUpdatedAt(): DateTimeImmutable
+    public function getUpdatedAt(): \DateTimeImmutable
     {
         return $this->updatedAt;
     }
 
     public function isDeleted(): bool
     {
-        return $this->deletedAt !== null;
+        return null !== $this->deletedAt;
     }
 
-    public function getDeletedAt(): ?DateTimeImmutable
+    public function getDeletedAt(): ?\DateTimeImmutable
     {
         return $this->deletedAt;
     }
 
+    /* @phpstan-ignore-next-line */
     #[ORM\PreUpdate]
     private function updateUpdatedAt(): void
     {
-        $this->updatedAt = new DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
     }
 }

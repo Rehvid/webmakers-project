@@ -111,6 +111,7 @@ class Invoice
         return $this->uuid;
     }
 
+    /* @phpstan-ignore-next-line */
     #[ORM\PreUpdate]
     private function updateUpdatedAt(): void
     {

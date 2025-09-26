@@ -12,5 +12,4 @@ use App\Shared\Domain\Repository\WriteRepositoryInterface;
  */
 interface BudgetRepositoryInterface extends WriteRepositoryInterface
 {
-
 }

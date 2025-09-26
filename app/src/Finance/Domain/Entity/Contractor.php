@@ -85,6 +85,7 @@ class Contractor
         return $this->invoices;
     }
 
+    /* @phpstan-ignore-next-line */
     #[ORM\PreUpdate]
     private function updateUpdatedAt(): void
     {

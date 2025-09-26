@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Core\Application\Service;
 
+use App\Core\Application\Dto\WarningReport;
 use App\Core\Domain\Contract\WarningGeneratorInterface;
-use App\Core\Domain\Dto\WarningReport;
 
 final readonly class WarningService
 {

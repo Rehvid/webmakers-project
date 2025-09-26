@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core\Domain\Contract;
 
-use App\Core\Domain\Dto\WarningReport;
+use App\Core\Application\Dto\WarningReport;
 
 interface WarningGeneratorInterface
 {

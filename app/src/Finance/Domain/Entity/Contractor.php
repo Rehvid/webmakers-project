@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Finance\Domain\Entity;
 
+use App\Finance\Domain\Contract\IdentifiableInterface;
 use App\Finance\Infrastructure\Repository\Doctrine\ContractorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -11,7 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ContractorRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class Contractor
+class Contractor implements IdentifiableInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -47,6 +48,7 @@ class Contractor
     public function markAsDeleted(): void
     {
         $this->deletedAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getId(): int

@@ -17,4 +17,20 @@ final class InvoiceRepository extends AbstractRepository implements InvoiceRepos
     {
         return Invoice::class;
     }
+
+    public function findUnpaidOverdue(): array
+    {
+        $now = new \DateTimeImmutable();
+
+        /** @var Invoice[] $results */
+        $results = $this->createQueryBuilder('i')
+            ->andWhere('i.dueDate < :now')
+            ->andWhere('i.isPaid = :isPaid')
+            ->setParameter('now', $now)
+            ->setParameter('isPaid', false)
+            ->getQuery()
+            ->getResult();
+
+        return $results;
+    }
 }

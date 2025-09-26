@@ -12,4 +12,6 @@ use App\Shared\Domain\Repository\WriteRepositoryInterface;
  */
 interface ContractorRepositoryInterface extends WriteRepositoryInterface
 {
+    /** @return Contractor[] */
+    public function findContractorsWithOverdueInvoicesExceedingAmount(int $amount): array;
 }

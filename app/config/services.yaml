@@ -16,5 +16,12 @@ services:
     App\:
         resource: '../src/'
 
+    _instanceof:
+        App\Core\Domain\Contract\WarningGeneratorInterface:
+            tags: [ 'warning_generator_interface' ]
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    App\Core\Application\Service\WarningService:
+        arguments:
+            $generators: !tagged_iterator warning_generator_interface

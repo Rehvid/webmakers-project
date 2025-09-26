@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Core\Domain\Dto;
+namespace App\Core\Application\Dto;
 
 use App\Core\Domain\Enum\WarningCategory;
 

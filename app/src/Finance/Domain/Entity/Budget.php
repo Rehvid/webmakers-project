@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Finance\Domain\Entity;
 
+use App\Finance\Domain\Contract\IdentifiableInterface;
 use App\Finance\Domain\ValueObject\Money;
 use App\Finance\Infrastructure\Repository\Doctrine\BudgetRepository;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BudgetRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class Budget
+class Budget implements IdentifiableInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

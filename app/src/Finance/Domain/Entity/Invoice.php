@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Finance\Domain\Entity;
 
+use App\Finance\Domain\Contract\IdentifiableInterface;
 use App\Finance\Domain\ValueObject\Money;
 use App\Finance\Infrastructure\Repository\Doctrine\InvoiceRepository;
 use Doctrine\ORM\Mapping as ORM;
@@ -11,7 +12,7 @@ use Symfony\Component\Uid\Uuid;
 
 #[ORM\Entity(repositoryClass: InvoiceRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class Invoice
+class Invoice implements IdentifiableInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
